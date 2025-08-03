@@ -2,11 +2,9 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import Navigation from "@/components/navigation"
-import Link from "next/dist/client/link"
-
+import { Smartphone } from "lucide-react"
 
 export default function Home() {
-
   return (
     <div className="min-h-screen">
       {/* Navigation */}
@@ -27,36 +25,33 @@ export default function Home() {
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4">
-                <Link href="https://app.bestrep.co.za/register" target="_blank" rel="noopener noreferrer">
-                  <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3">
-                    Start Your Journey
-                  </Button>
-                </Link>
-                {/*<Button
+                <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3">
+                  Start Your Journey
+                </Button>
+                <Button
                   size="lg"
                   variant="outline"
                   className="border-gray-300 text-gray-700 hover:bg-gray-50 px-8 py-3 bg-transparent"
                 >
                   Watch Demo
-                </Button>*/}
+                </Button>
               </div>
             </div>
 
             <div className="relative md:col-span-3">
-
-              <Image
-                src="images/hero2.png"
-                alt="Best Rep fitness app interface showing dashboard, workout tracking, and client management"
-                width={1500}
-                height={800}
-                className="object-cover w-full h-full"
-              />
-
+              <div className="bg-gray-100 rounded-2xl shadow-2xl overflow-hidden min-h-[600px] flex items-center justify-center">
+                <Image
+                  src="/placeholder.svg?height=600&width=800"
+                  alt="Best Rep fitness app interface showing dashboard, workout tracking, and client management"
+                  width={800}
+                  height={600}
+                  className="object-cover w-full h-full"
+                />
+              </div>
             </div>
           </div>
         </div>
       </section>
-
 
       {/* Features Section */}
       <section id="features" className="py-20 bg-gray-50">
@@ -80,7 +75,8 @@ export default function Home() {
                   <div>
                     <h4 className="text-xl font-semibold text-gray-900 mb-2">Centralized Client Dashboard</h4>
                     <p className="text-gray-600">
-                      Keep track of all your clients, their progress, workout plans, fitness goals, and more in one centralized dashboard. Never lose track of important client information again.
+                      Keep track of all your clients, their progress, workout plans, nutrition goals, and payment
+                      history in one centralized dashboard. Never lose track of important client information again.
                     </p>
                   </div>
                 </div>
@@ -91,7 +87,7 @@ export default function Home() {
                   <div>
                     <h4 className="text-xl font-semibold text-gray-900 mb-2">Progress Tracking & Analytics</h4>
                     <p className="text-gray-600">
-                      Monitor your clients' fitness journey with detailed progress tracking,
+                      Monitor your clients' fitness journey with detailed progress tracking, body composition analysis,
                       and performance metrics that help you adjust training programs for optimal results.
                     </p>
                   </div>
@@ -103,7 +99,7 @@ export default function Home() {
                   <div>
                     <h4 className="text-xl font-semibold text-gray-900 mb-2">Custom Workout Builder</h4>
                     <p className="text-gray-600">
-                      Create personalized workout plans and
+                      Create personalized workout plans with our extensive exercise library, video demonstrations, and
                       customizable templates that save you hours of planning time.
                     </p>
                   </div>
@@ -112,10 +108,10 @@ export default function Home() {
             </div>
             <div className="relative">
               <Image
-                src="/images/client_section.png"
+                src="/images/trainer-client.png"
                 alt="Personal trainer working with client using app"
-                width={1200}
-                height={800}
+                width={600}
+                height={400}
                 className="rounded-lg shadow-xl"
               />
             </div>
@@ -124,10 +120,10 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-16 items-center">
             <div className="order-2 md:order-1 relative">
               <Image
-                src="/images/Elevate.png"
+                src="/images/analytics-dashboard.png"
                 alt="Professional trainer profile and program creation interface"
-                width={1200}
-                height={800}
+                width={600}
+                height={400}
                 className="rounded-lg shadow-xl"
               />
             </div>
@@ -141,7 +137,8 @@ export default function Home() {
                   <div>
                     <h4 className="text-xl font-semibold text-gray-900 mb-2">Effortless Scheduling System</h4>
                     <p className="text-gray-600">
-                      Save hours every week with automated scheduling that handles bookings, and cancellations, No mo excel spreadsheets or manual tracking required.
+                      Save hours every week with automated scheduling that handles bookings, cancellations, and
+                      rescheduling. Your clients can book sessions 24/7 while you focus on training, not admin work.
                     </p>
                   </div>
                 </div>
@@ -153,7 +150,7 @@ export default function Home() {
                     <h4 className="text-xl font-semibold text-gray-900 mb-2">Professional Program Creation</h4>
                     <p className="text-gray-600">
                       Create stunning, professional workout programs and training plans that showcase your expertise.
-                      and Assign them to clients with just a few clicks. Impress clients with detailed, customized programs that demonstrate your value as a trainer.
+                      Impress clients with detailed, customized programs that demonstrate your value as a trainer.
                     </p>
                   </div>
                 </div>
@@ -193,10 +190,11 @@ export default function Home() {
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-4">Create Your Profile</h3>
                 <p className="text-gray-600 mb-6">
-                  Register your account and set up your professional trainer profile.
+                  Set up your professional trainer profile with certifications, specialties, and experience. Our
+                  onboarding process takes less than 10 minutes and helps you stand out to potential clients.
                 </p>
                 <Image
-                  src="/images/profile.jpg"
+                  src="/images/trainer-profile.png"
                   alt="Trainer profile setup interface"
                   width={300}
                   height={200}
@@ -212,10 +210,11 @@ export default function Home() {
                 </div>
                 <h3 className="text-2xl font-bold text-gray-900 mb-4">Connect with Clients</h3>
                 <p className="text-gray-600 mb-6">
-                  Invite your existing clients through email or share your profile link to attract new clients. Manage your existing clients with our comprehensive client management tools, scheduling system, and communication features.
+                  Start attracting clients through our platform while managing existing ones with our comprehensive
+                  client management tools, scheduling system, and communication features.
                 </p>
                 <Image
-                  src="/images/New User.png"
+                  src="/images/community-fitness.png"
                   alt="Trainer connecting with clients"
                   width={300}
                   height={200}
@@ -235,7 +234,7 @@ export default function Home() {
                   personal training business to new heights with data-driven insights.
                 </p>
                 <Image
-                  src="/images/graph.png"
+                  src="/images/business-growth.png"
                   alt="Business growth analytics for trainers"
                   width={300}
                   height={200}
@@ -247,21 +246,103 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Download App Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <div className="mb-8">
+            <div className="w-20 h-20 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-6">
+              <Smartphone className="w-10 h-10 text-white" />
+            </div>
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Download Best Rep Today</h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Get the Best Rep mobile app and take your training business with you wherever you go. Available now on
+              Android.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+            <div className="flex flex-col items-center">
+              <p className="text-lg font-semibold text-gray-900 mb-4">Available on Android</p>
+              <a href="YOUR_ANDROID_LINK_HERE" target="_blank" rel="noopener noreferrer" className="inline-block">
+                <div className="bg-black text-white px-6 py-3 rounded-lg flex items-center gap-3 hover:bg-gray-800 transition-colors">
+                  <svg className="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.523 15.3414c-.5511 0-.9993-.4482-.9993-.9993s.4482-.9993.9993-.9993.9993.4482.9993.9993-.4482.9993-.9993.9993zm-11.046 0c-.5511 0-.9993-.4482-.9993-.9993s.4482-.9993.9993-.9993.9993.4482.9993.9993-.4482.9993-.9993.9993zm11.4653-6.02l.0028-.0056v.0056h-.0028zm.0028-.0056c.0952-.1908.1509-.4056.1509-.6344 0-.7956-.6456-1.4412-1.4412-1.4412H7.4412C6.6456 7.2602 6 7.9058 6 8.7014c0 .2288.0557.4436.1509.6344L12 16.902l5.8481-7.5662z" />
+                  </svg>
+                  <div className="text-left">
+                    <div className="text-xs">GET IT ON</div>
+                    <div className="text-lg font-semibold">Google Play</div>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div className="text-gray-400 text-sm">
+              <p>iOS version coming soon!</p>
+            </div>
+          </div>
+
+          <div className="mt-12 grid md:grid-cols-3 gap-8 text-left">
+            <div className="flex items-start gap-4">
+              <div className="h-8 w-8 rounded-full bg-orange-500 flex items-center justify-center flex-shrink-0 mt-1">
+                <span className="text-white text-sm font-bold">✓</span>
+              </div>
+              <div>
+                <h4 className="text-lg font-semibold text-gray-900 mb-2">Manage On-the-Go</h4>
+                <p className="text-gray-600">
+                  Access your client information, schedule sessions, and track progress from anywhere with our mobile
+                  app.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-4">
+              <div className="h-8 w-8 rounded-full bg-orange-500 flex items-center justify-center flex-shrink-0 mt-1">
+                <span className="text-white text-sm font-bold">✓</span>
+              </div>
+              <div>
+                <h4 className="text-lg font-semibold text-gray-900 mb-2">Offline Access</h4>
+                <p className="text-gray-600">
+                  View workout plans and client data even when you're offline, perfect for gym environments with poor
+                  connectivity.
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-4">
+              <div className="h-8 w-8 rounded-full bg-orange-500 flex items-center justify-center flex-shrink-0 mt-1">
+                <span className="text-white text-sm font-bold">✓</span>
+              </div>
+              <div>
+                <h4 className="text-lg font-semibold text-gray-900 mb-2">Push Notifications</h4>
+                <p className="text-gray-600">
+                  Stay updated with client bookings, cancellations, and important reminders through instant
+                  notifications.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-20 bg-gray-900">
         <div className="max-w-4xl mx-auto px-4 text-center">
-          <h2 className="text-4xl font-bold text-white mb-6">Ready to Transform Your Business?</h2>
+          <h2 className="text-4xl font-bold text-white mb-6">Ready to Transform Your Training Business?</h2>
           <p className="text-xl text-gray-300 mb-8">
-            Start your journey to a more successful, organized, and profitable training career today.
+            Join thousands of personal trainers and fitness coaches who are already growing their business with Best
+            Rep. Start your journey to a more successful, organized, and profitable training career today.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="https://app.bestrep.co.za/register" target="_blank" rel="noopener noreferrer">
-              <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white px-12 py-4 text-lg">
-                Start Your Free Trial
-              </Button>
-            </Link>
+            <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white px-12 py-4 text-lg">
+              Start Your Free Trial
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="border-white text-white hover:bg-white hover:text-black px-12 py-4 text-lg bg-transparent"
+            >
+              Schedule a Demo
+            </Button>
           </div>
-          <p className="text-gray-400 mt-6">No credit card required • 30-day free trial • Cancel anytime</p>
+          <p className="text-gray-400 mt-6">No credit card required • 14-day free trial • Cancel anytime</p>
         </div>
       </section>
 
@@ -325,13 +406,13 @@ export default function Home() {
                     Contact Us
                   </a>
                 </li>
-                {/*<li>
+                <li>
                   <a href="#" className="hover:text-white">
                     Trainer Community
                   </a>
-                </li>*/}
+                </li>
                 <li>
-                  <a href="https://blog.bestrep.co.za" className="hover:text-white">
+                  <a href="#" className="hover:text-white">
                     Training Resources
                   </a>
                 </li>
@@ -346,17 +427,17 @@ export default function Home() {
                   </a>
                 </li>
                 <li>
-                  <a href="https://blog.bestrep.co.za" className="hover:text-white">
+                  <a href="#" className="hover:text-white">
                     Blog
                   </a>
                 </li>
-                {/* <li>
+                <li>
                   <a href="#" className="hover:text-white">
                     Careers
                   </a>
-                </li>*/}
+                </li>
                 <li>
-                  <a href="https://app.bestrep.co.za/privacy-policy" className="hover:text-white">
+                  <a href="#" className="hover:text-white">
                     Privacy
                   </a>
                 </li>
