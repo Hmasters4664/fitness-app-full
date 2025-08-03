@@ -2,7 +2,8 @@ import type React from "react"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
 import "./globals.css"
-import GoogleTagManager from "@/components/gtm-script"
+import Script from 'next/script';
+import { GoogleAnalytics } from '@next/third-parties/google'
 
 const inter = Inter({ subsets: ["latin"] })
 
@@ -19,9 +20,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <GoogleTagManager />
+
         {children}
       </body>
+      <Script src="https://scripts.simpleanalyticscdn.com/latest.js" strategy="afterInteractive" />
+
+      <GoogleAnalytics gaId="AW-10931902154" />
     </html>
   )
 }

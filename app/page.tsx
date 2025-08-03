@@ -3,9 +3,17 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import Navigation from "@/components/navigation"
 import Link from "next/dist/client/link"
+import { Smartphone } from "lucide-react"
 
 
 export default function Home() {
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId)
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" })
+    }
+  }
 
   return (
     <div className="min-h-screen">
@@ -29,16 +37,18 @@ export default function Home() {
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="https://app.bestrep.co.za/register" target="_blank" rel="noopener noreferrer">
                   <Button size="lg" className="bg-orange-500 hover:bg-orange-600 text-white px-8 py-3">
-                    Start Your Journey
+                    Start On Web
                   </Button>
                 </Link>
-                {/*<Button
-                  size="lg"
-                  variant="outline"
-                  className="border-gray-300 text-gray-700 hover:bg-gray-50 px-8 py-3 bg-transparent"
-                >
-                  Watch Demo
-                </Button>*/}
+                <Link href="/#mobile-section" target="_blank" rel="noopener noreferrer">
+                  <Button
+                    size="lg"
+                    variant="outline"
+                    className="border-gray-300 text-gray-700 hover:bg-gray-50 px-8 py-3 bg-transparent"
+                  >
+                    Start On Mobile
+                  </Button>
+                </Link>
               </div>
             </div>
 
@@ -243,6 +253,47 @@ export default function Home() {
                 />
               </CardContent>
             </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Download App Section */}
+      <section id="mobile-section" className="py-20 bg-gray-50">
+        <div className="max-w-4xl mx-auto px-4 text-center">
+          <div className="mb-8">
+            <div className="w-20 h-20 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-6">
+              <Smartphone className="w-10 h-10 text-white" />
+            </div>
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Download Best Rep Today</h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Get the Best Rep mobile app and take your training business with you wherever you go. Available now on
+              Android.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
+            <div className="flex flex-col items-center">
+              <p className="text-lg font-semibold text-gray-900 mb-4">Available on Android</p>
+              <a href="https://play.google.com/store/apps/details?id=com.bestrep.coach&pcampaignid=web_share" target="_blank" rel="noopener noreferrer" className="inline-block">
+                <div className="bg-black text-white px-6 py-3 rounded-lg flex items-center gap-3 hover:bg-gray-800 transition-colors">
+                  <svg width="64px" height="64px" viewBox="0 0 960 960" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M629.816 562.299C541.126 473.91 530.44 493.685 632.812 410.289C742.674 488.691 763.349 464.421 629.816 562.299Z" fill="white" />
+                    <path d="M531.639 463.122C256.782 200.251 271.963 188.066 592.163 384.121C595.06 387.117 606.645 389.614 601.352 394.708C577.981 417.279 555.309 439.951 531.639 463.122Z" fill="white" />
+                    <path d="M338.578 701.226C398.004 635.209 463.722 573.985 525.345 509.666C530.239 504.672 532.136 504.572 536.83 509.366C558.603 531.438 580.376 553.611 602.149 575.783C536.431 633.71 436.656 681.351 346.868 703.124C343.172 702.225 340.875 701.725 338.578 701.226Z" fill="white" />
+                    <path d="M310.314 691.039C298.529 701.226 289.141 663.274 291.638 656.881C288.542 629.016 259.877 202.35 317.106 289.441C373.935 347.069 431.163 404.197 488.192 461.626C492.587 469.815 513.56 478.504 505.97 488.093C439.253 554.21 372.736 620.827 310.314 691.039Z" fill="white" />
+                    <path d="M592.163 384.121C271.963 188.066 256.782 200.251 531.639 463.123C555.309 439.952 577.881 417.28 601.351 394.708C606.645 389.515 595.059 387.018 592.163 384.121ZM602.15 575.782C580.378 553.709 558.605 531.437 536.832 509.365C532.138 504.571 530.24 504.771 525.346 509.664C463.723 573.984 398.006 635.208 338.58 701.225C340.877 701.724 343.174 702.224 346.869 703.023C436.657 681.35 536.432 633.61 602.15 575.782ZM632.812 410.289C530.44 493.684 541.127 473.909 629.816 562.299C763.349 464.421 742.675 488.691 632.812 410.289ZM317.107 289.44C259.878 202.349 288.542 628.915 291.639 656.88C289.242 663.272 298.63 701.225 310.315 691.038C372.737 620.825 439.154 554.209 505.971 488.191C513.561 478.503 492.587 469.914 488.193 461.724C431.164 404.296 373.936 347.068 317.107 289.44ZM593.062 873.31C214.335 904.371 55.234 834.458 88.7921 425.769C89.9906 245.095 135.034 90.1888 344.472 87.2924C773.436 57.7294 905.671 114.658 870.016 572.386C856.732 756.756 794.11 872.211 593.062 873.31Z" fill="#000000" />
+                  </svg>
+                  <div className="text-left">
+                    <div className="text-xs">GET IT ON</div>
+                    <div className="text-lg font-semibold">Google Play</div>
+                  </div>
+                </div>
+              </a>
+            </div>
+
+            <div className="text-gray-400 text-sm">
+              <p>iOS version coming soon!</p>
+            </div>
           </div>
         </div>
       </section>
